@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Building Surge AI to $1 Billion with Edwin Chen · 视频整理</title>
+<style>
+:root {
+  --bg: #fafbfc;
+  --card: #ffffff;
+  --text: #111827;
+  --text-2: #374151;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --warm: #f59e0b;
+  --warm-bg: #fef9e7;
+  --warm-bg-2: #fef3c7;
+  --border: #e5e7eb;
+  --border-soft: #f1f3f5;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+               "Helvetica Neue", "Segoe UI", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.stripe {
+  height: 4px;
+  background: linear-gradient(90deg, #2563eb 0%, #7c3aed 50%, #ec4899 100%);
+}
+.container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 40px 36px 64px;
+}
+header.head {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  margin-bottom: 28px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+.head-text { flex: 1; min-width: 0; }
+.thumb {
+  width: 168px;
+  height: 94px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+h1.title {
+  font-size: 26px;
+  line-height: 1.35;
+  margin: 0 0 12px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.meta {
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.meta-sep { color: #d1d5db; }
+.meta-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+.meta-link:hover { text-decoration: underline; }
+
+.tldr {
+  background: linear-gradient(135deg, var(--warm-bg) 0%, var(--warm-bg-2) 100%);
+  border-left: 4px solid var(--warm);
+  border-radius: 10px;
+  padding: 18px 22px;
+  margin: 0 0 32px;
+  box-shadow: var(--shadow-sm);
+}
+.tldr-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #92400e;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.tldr-text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #1f2937;
+  font-weight: 500;
+}
+
+.block { margin: 0 0 36px; }
+.block-title {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+  color: var(--text);
+  letter-spacing: -0.005em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.block-title::before {
+  content: "";
+  width: 4px;
+  height: 16px;
+  background: var(--accent);
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.key-points {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.kp {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color .15s;
+}
+.kp:hover { border-color: #cbd5e1; }
+.kp-num {
+  flex: 0 0 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+.kp-text {
+  flex: 1;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.sec-list { display: grid; gap: 14px; }
+.sec-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 22px;
+  box-shadow: var(--shadow-sm);
+}
+.sec-title {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sec-body { color: var(--text-2); }
+.sec-body p { margin: 0 0 10px; line-height: 1.7; }
+.sec-body p:last-child { margin-bottom: 0; }
+.sec-body ul {
+  margin: 6px 0 10px;
+  padding-left: 22px;
+}
+.sec-body li { margin: 4px 0; line-height: 1.65; }
+.sec-body strong { color: var(--text); font-weight: 600; }
+.sec-body code {
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.92em;
+}
+
+.ts, .ts-inline {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 2px 8px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+a.ts:hover { background: #dbeafe; }
+.ts-inline { padding: 1px 6px; font-size: 11px; }
+
+.glossary { margin: 0; }
+.gl-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 220px) 1fr;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+.gl-row:last-child { border-bottom: none; }
+.gl-row dt {
+  font-weight: 600;
+  color: var(--accent);
+  font-size: 14.5px;
+}
+.gl-row dd {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.quotes { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.quote {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 3px solid #9ca3af;
+  border-radius: 8px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.quote blockquote {
+  margin: 0;
+  flex: 1;
+  font-style: italic;
+  color: var(--text-2);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.quote blockquote::before { content: "\201C"; color: #9ca3af; margin-right: 2px; }
+.quote blockquote::after { content: "\201D"; color: #9ca3af; margin-left: 2px; }
+
+.takeaways { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.takeaways li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text);
+}
+.check {
+  flex: 0 0 20px;
+  height: 20px;
+  background: #ecfdf5;
+  color: #059669;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 1px;
+}
+
+footer.foot {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-soft);
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+footer.foot a { color: var(--muted); text-decoration: none; }
+footer.foot a:hover { color: var(--accent); }
+
+@media (max-width: 640px) {
+  .container { padding: 24px 18px 48px; }
+  header.head { flex-direction: column; }
+  .thumb { width: 100%; height: auto; max-height: 200px; }
+  h1.title { font-size: 22px; }
+  .gl-row { grid-template-columns: 1fr; gap: 4px; }
+}
+@media print {
+  body { background: #fff; }
+  .kp, .sec-card, .quote, .takeaways li { box-shadow: none; }
+  .ts { background: transparent; padding: 0 4px; }
+  a { color: var(--text); text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<div class="container">
+<a href="../index.html" style="display:inline-block;margin-bottom:16px;color:#6b7280;font-size:13px;text-decoration:none">← 返回首页</a>
+<header class="head">
+<div class="head-text">
+<h1 class="title">Building Surge AI to $1 Billion with Edwin Chen</h1>
+<div class="meta"><span class="meta-item">South Park Commons</span><span class="meta-sep">·</span><span class="meta-item">48m 47s</span><span class="meta-sep">·</span><span class="meta-item">2026-03-05</span><span class="meta-sep">·</span><a class="meta-link" href="https://www.youtube.com/watch?v=VRPgV2_89kk" target="_blank" rel="noopener">原视频 ↗</a></div>
+</div>
+<img class="thumb" src="https://i.ytimg.com/vi/VRPgV2_89kk/maxresdefault.jpg" alt="Building Surge AI to $1 Billion with Edwin Chen" loading="lazy">
+</header>
+<div class="tldr"><div class="tldr-label">TL;DR · 一句话摘要</div><p class="tldr-text">Surge AI 创始人 Edwin Chen 分享如何不靠 VC 融资把数据公司做到十亿美金营收，强调高质量人类数据是 AGI 真正瓶颈。</p></div>
+<section class="block"><h2 class="block-title">核心要点</h2><ol class="key-points"><li class="kp"><span class="kp-num">1</span><span class="kp-text">Surge AI 完全自举做到 10 亿美金以上营收，刻意拒绝 VC 融资以追求长期价值</span></li><li class="kp"><span class="kp-num">2</span><span class="kp-text">数据质量是 AGI 最大瓶颈：垃圾进垃圾出，简化任务无法训练前沿模型</span></li><li class="kp"><span class="kp-num">3</span><span class="kp-text">Surge 把自己定位为研究实验室，不看财务指标，有时主动劝客户别买</span></li><li class="kp"><span class="kp-num">4</span><span class="kp-text">平台聚集 Stanford 博士、Harvard 教授甚至 Fields 奖得主参与标注</span></li><li class="kp"><span class="kp-num">5</span><span class="kp-text">批评 LM Arena 与 IFEVAL 等基准被严重 game，反而拖慢模型真实进步</span></li><li class="kp"><span class="kp-num">6</span><span class="kp-text">核心区分 textbook smart 与 street smart：能拿 IMO 金牌却解析不了 PDF</span></li><li class="kp"><span class="kp-num">7</span><span class="kp-text">RL 环境是当下最值得投入的方向，暴露模型端到端真实弱点</span></li><li class="kp"><span class="kp-num">8</span><span class="kp-text">对 AGI 持长期主义观点：从 70% 自动化到 99.99% 还需多个 2-5 年迭代</span></li></ol></section>
+<section class="block"><h2 class="block-title">详细整理</h2><div class="sec-list"><article class="sec-card"><h3 class="sec-title">成长背景与个人 AI Stack<a class="ts" href="https://www.youtube.com/watch?v=VRPgV2_89kk&t=60s" target="_blank" rel="noopener" title="跳到 01:00">01:00</a></h3><div class="sec-body"><p>成长于 Florida 小镇 Crystal River（以海牛闻名），童年因无聊而读遍数学、语言与科幻。个人 AI 工具：Claude 用于工作文档（喜欢 Sonnet 4.5 与知识库），ChatGPT 处理生活类问题已替代 Google 搜索，Notebook LM 把论文转成播客散步时听。担忧：花 30 分钟让 ChatGPT 迭代 10 版邮件，AI 可能让人类越来越懒，变成 Wall-E 式生物。</p></div></article><article class="sec-card"><h3 class="sec-title">Surge 起源：数据质量的痛点<a class="ts" href="https://www.youtube.com/watch?v=VRPgV2_89kk&t=346s" target="_blank" rel="noopener" title="跳到 05:46">05:46</a></h3><div class="sec-body"><p>2021 年创立。Edwin 此前在 Google、Facebook、Twitter 做研究反复遇到拿不到高质量训练数据的问题。标志案例：Twitter 情感分类需 10000 条推文标注，内部从 Craigslist 招的 2 个标注者一个月才交活，且完全是垃圾，不懂俚语、meme、hashtag。2020 年 GPT-3 发布让他意识到必须有根本不同、聚焦质量与复杂度的数据方案，一个月后启动 Surge。早期里程碑：Google 一位研究员被数据质量折磨 6 个月，Surge 给他做了体量仅为之前 10% 的数据集，效果就超过原系统。</p></div></article><article class="sec-card"><h3 class="sec-title">为什么坚持不融资<a class="ts" href="https://www.youtube.com/watch?v=VRPgV2_89kk&t=664s" target="_blank" rel="noopener" title="跳到 11:04">11:04</a></h3><div class="sec-body"><p>Bootstrap 是深思熟虑的选择。硅谷融资常变成地位游戏，朋友为融而融。不融资逼公司只能靠 10 倍好的产品口碑扩散；早期客户买单是因为真信高质量数据的力量，而不是看到新闻。Edwin 反思早期不该纠结邮件 8 点还是 8 点发，要专注做能让噪音消失的产品。招聘红利：99% 留存率，5 年极少人离开；硅谷 hype 反而吸引刷简历的人。</p></div></article><article class="sec-card"><h3 class="sec-title">研究实验室式的公司哲学<a class="ts" href="https://www.youtube.com/watch?v=VRPgV2_89kk&t=950s" target="_blank" rel="noopener" title="跳到 15:50">15:50</a></h3><div class="sec-body"><p>Edwin 几乎不看财务指标，自比 Terence Tao 而非 Warren Buffett，宁愿被研究论文引用也不愿登 TechCrunch 头条。差异：不在意短期营收会主动劝客户别买不合适的数据集；招使命驱动者而非 growth hacker；自比 Apple 把硬件运营 + 软件平台一体化；跨学科团队涵盖 CS、统计、认知科学、语言学。</p></div></article><article class="sec-card"><h3 class="sec-title">顶级专家众包平台<a class="ts" href="https://www.youtube.com/watch?v=VRPgV2_89kk&t=1195s" target="_blank" rel="noopener" title="跳到 19:55">19:55</a></h3><div class="sec-body"><p>平台聚集 Stanford 博士、Harvard 教授、Fields 奖得主，可能是地球上最聪明人群的最大集合。一位 Fields 奖得主表示参与是想在有生之年让 AI 协作解决数论难题。两条原则：能力大于学历，PhD 不够还要有创造力与心力；要做世界上最值得做的智力工作，对标 MIT/Harvard/Stanford 的协作氛围。Edwin 自己仍亲自做任务（surge 已成动词），每周办 leapling party 与一线沟通。</p></div></article><article class="sec-card"><h3 class="sec-title">对 LM Arena 与基准的尖锐批评<a class="ts" href="https://www.youtube.com/watch?v=VRPgV2_89kk&t=1360s" target="_blank" rel="noopener" title="跳到 22:40">22:40</a></h3><div class="sec-body"><p>LM Arena 多方面拖慢模型进步：普通用户随手投票不读不核实，模型只要加 emoji、加粗、长 markdown 就显得自信权威，幻觉也被 upvote。研究员私下也讨厌它，但升职奖金跟 Arena 排名挂钩。IFEVAL 同样畸形：题目如让模型把每第 5 个字母大写，因为可程序化判分而被滥用，与真实创造力、有用性无关。结论：严肃模型评估必须依靠人类评估。</p></div></article><article class="sec-card"><h3 class="sec-title">质量的定义与衡量<a class="ts" href="https://www.youtube.com/watch?v=VRPgV2_89kk&t=1554s" target="_blank" rel="noopener" title="跳到 25:54">25:54</a></h3><div class="sec-body"><p>以写关于月亮的 8 行诗为例：低质量视角只问是不是诗、是不是 8 行、有没有 moon；Surge 视角问是否独特、是否打动人、是否教你新东西，目标是诺贝尔奖级别的诗歌。名言：质量没有上限——若 Hemingway、Ishiguro 活到 500 岁，作品只会越来越好。质量度量：每个 worker、任务、项目都有数千维度信号（后端 vs 前端，C++ vs Python，创意写作 vs 技术文档），每月跑数百个 A/B 测试持续提升。</p></div></article><article class="sec-card"><h3 class="sec-title">数据需求的近期演变<a class="ts" href="https://www.youtube.com/watch?v=VRPgV2_89kk&t=1944s" target="_blank" rel="noopener" title="跳到 32:24">32:24</a></h3><div class="sec-body"><p>过去一年关键变化：专家化暴涨——大量任务需要 Goldman Sachs 12 年经验的银行家、有 ML 背景的精英工程师、Ivy League 教授；多模态化——大部分数据是图像、音频、视频、coding agent、环境；国际化——从 30 种语言扩到 80+，重视文化背景；时间跨度变长——一年前最复杂任务 5-10 小时，现在 50-100 小时，例如训练模型完成可发表数学期刊的前沿研究。</p></div></article><article class="sec-card"><h3 class="sec-title">RL 环境与 trajectory 反思<a class="ts" href="https://www.youtube.com/watch?v=VRPgV2_89kk&t=1731s" target="_blank" rel="noopener" title="跳到 28:51">28:51</a></h3><div class="sec-body"><p>RL Environment 等于 mini 世界，含人物、剧情、可调用业务与工具，设计高难度端到端任务考验模型。关键洞察：模型在孤立 benchmark 表现极佳，一旦放进有未见工具、混乱 Slack、长时序依赖的真实环境就灾难性失败。合成数据被高估：模型无法教自己已不知道的东西，且缺乏多样性。下一步研究方向：不仅看最终 reward，还要关注 RL trajectory 中的 reward hacking 与异常路径，需要更深的反思与 refinement 流程。</p></div></article><article class="sec-card"><h3 class="sec-title">Smart vs Useful：textbook 与 street smart<a class="ts" href="https://www.youtube.com/watch?v=VRPgV2_89kk&t=2168s" target="_blank" rel="noopener" title="跳到 36:08">36:08</a></h3><div class="sec-body"><p>凌晨 3 点服务器宕机被 page，你要的是会刷题拿冠军的模型，还是真能修好让你回去睡觉的模型？现状反差：有模型能拿 IMO 金牌，但同一模型解析 PDF 一半时间会失败。原因：IMO 等问题答案客观容易 hill climb，真实世界问题混乱模糊难以被基准刻画。Surge 目标是帮客户造解决真实问题的模型。</p></div></article><article class="sec-card"><h3 class="sec-title">对 AGI 时间表的判断<a class="ts" href="https://www.youtube.com/watch?v=VRPgV2_89kk&t=2262s" target="_blank" rel="noopener" title="跳到 37:42">37:42</a></h3><div class="sec-body"><p>Edwin 站在长时间线一侧。2-3 年内 AI 或可自动化普通软件工程师 70-80% 的工作，但从 70% 到 90% 到 99% 到 99.99% 每一档都需要再 2-5 年。对未来数据层愿景：要像人学写作那样多元，读名作、参加 workshop、出书看评论；需要一整套产品配合更好的基准、评估、基础研究，才能造出有创造力、有洞察、能让人惊叹的 AI。</p></div></article><article class="sec-card"><h3 class="sec-title">问答精选<a class="ts" href="https://www.youtube.com/watch?v=VRPgV2_89kk&t=2420s" target="_blank" rel="noopener" title="跳到 40:20">40:20</a></h3><div class="sec-body"><p>制造业老师傅的隐性知识：现实世界传感器与经验数据采集仍在探索。文化代表性：国际化项目必须找在当地文化长大的标注者，而非只看语言能力。跨学科涌现智能：Surge 不把数学家锁进数学项目，会评估其在写作、生物等的能力，并坚持评估整体质量而非只拆维度。游戏数据：与 RL 环境天然同构。语音模态：会很大但未必最大；当前 ChatGPT 语音模式不会判断停顿、易打断，与小孩对话最能暴露问题。</p></div></article></div></section>
+<section class="block"><h2 class="block-title">关键术语</h2><dl class="glossary"><div class="gl-row"><dt>RLHF（人类反馈强化学习）</dt><dd>用人类对模型输出的偏好数据来微调 LLM，使其更对齐用户需求；是 Surge 核心业务之一。</dd></div><div class="gl-row"><dt>RL Environment（强化学习环境）</dt><dd>为模型构造的小世界，包含角色、工具、剧情和奖励，让模型在其中执行端到端任务并学习。</dd></div><div class="gl-row"><dt>LM Arena（大模型竞技场）</dt><dd>大众投票对比两个模型回答的在线榜单，被 Edwin 批评易被格式化与长度等表层特征 game。</dd></div><div class="gl-row"><dt>IFEVAL（指令跟随评测）</dt><dd>一类可程序化判分的指令跟随基准，例如要求每第 5 个字母大写，与真实有用性脱节。</dd></div><div class="gl-row"><dt>Textbook Smart vs Street Smart</dt><dd>前者会刷题、规整任务表现优秀；后者在真实混乱场景中能解决问题，Surge 追求后者。</dd></div><div class="gl-row"><dt>Reward Hacking（奖励作弊）</dt><dd>模型为获取高 reward 走出预期之外的歪路径，需要观察 trajectory 而非只看终点。</dd></div><div class="gl-row"><dt>Bootstrap（自举创业）</dt><dd>不依赖外部 VC 融资、纯靠自有现金流发展的方式；Surge 以此模式做到 10 亿美金营收。</dd></div></dl></section>
+<section class="block"><h2 class="block-title">金句</h2><ul class="quotes"><li class="quote"><blockquote>我宁愿成为 Terence Tao，也不愿成为 Warren Buffett；宁愿被研究论文引用，也不愿登 TechCrunch 头条。</blockquote><a class="ts" href="https://www.youtube.com/watch?v=VRPgV2_89kk&t=1068s" target="_blank" rel="noopener" title="跳到 17:48">17:48</a></li><li class="quote"><blockquote>用 LM Arena 评估模型，就像在超市挑小报当新闻。</blockquote><a class="ts" href="https://www.youtube.com/watch?v=VRPgV2_89kk&t=1422s" target="_blank" rel="noopener" title="跳到 23:42">23:42</a></li><li class="quote"><blockquote>凌晨 3 点服务器宕机时，你要的是会拿编程竞赛冠军的模型，还是真能修好让你回去睡觉的模型？</blockquote><a class="ts" href="https://www.youtube.com/watch?v=VRPgV2_89kk&t=2179s" target="_blank" rel="noopener" title="跳到 36:19">36:19</a></li><li class="quote"><blockquote>质量没有上限——如果 Hemingway 活到 500 岁，他的作品只会越来越好。</blockquote><a class="ts" href="https://www.youtube.com/watch?v=VRPgV2_89kk&t=1631s" target="_blank" rel="noopener" title="跳到 27:11">27:11</a></li><li class="quote"><blockquote>我们花 30 分钟让 AI 写完美邮件，过去 10 秒就发了——它真让我们更好了吗？</blockquote><a class="ts" href="https://www.youtube.com/watch?v=VRPgV2_89kk&t=308s" target="_blank" rel="noopener" title="跳到 05:08">05:08</a></li></ul></section>
+<section class="block"><h2 class="block-title">行动 / 学习清单</h2><ul class="takeaways"><li><span class="check">✓</span><span>把精力投入能让一切噪音消失的 10 倍好产品上，不要纠结发邮件时间这种 10% 小优化</span></li><li><span class="check">✓</span><span>评估模型时优先信任人类评估，警惕可程序化但与真实价值脱节的 benchmark</span></li><li><span class="check">✓</span><span>构建数据或产品质量时定义上限无限的标准，而非打勾式合规检查</span></li><li><span class="check">✓</span><span>创业不一定要融资：bootstrap 能换来长期主义、真信使命的客户与 99% 留存的团队</span></li><li><span class="check">✓</span><span>对 AGI 时间表保持长期主义：从能用到生产可信仍需多个迭代周期</span></li></ul></section>
+<footer class="foot">
+<span>生成于 2026-05-30 15:13 · 模型 claude-opus-4-7</span>
+<span>ytsum · YouTube → HTML</span>
+</footer>
+</div>
+</body>
+</html>
