@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LunarMission · 视频整理</title>
+<meta name="description" content="LunarMission · 视频整理、摘要与笔记。当前收录 Edwin Chen / Surge AI 相关访谈。">
+<meta property="og:title" content="LunarMission · 视频整理">
+<meta property="og:description" content="视频整理、摘要与笔记。当前收录 Edwin Chen / Surge AI 相关访谈。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://i.ytimg.com/vi/dduQeaqmpnI/maxresdefault.jpg">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%232563eb'/></svg>">
+<style>
+:root {
+  --bg: #fafbfc;
+  --card: #ffffff;
+  --text: #111827;
+  --text-2: #374151;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --warm: #f59e0b;
+  --warm-bg: #fef9e7;
+  --warm-bg-2: #fef3c7;
+  --border: #e5e7eb;
+  --border-soft: #f1f3f5;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+               "Helvetica Neue", "Segoe UI", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.stripe {
+  height: 4px;
+  background: linear-gradient(90deg, #2563eb 0%, #7c3aed 50%, #ec4899 100%);
+}
+.container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 40px 36px 64px;
+}
+
+.site-head {
+  margin-bottom: 36px;
+}
+.site-title {
+  font-size: 32px;
+  line-height: 1.2;
+  margin: 0 0 8px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.site-tagline {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 4px;
+}
+.site-corpus {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.posts {
+  display: grid;
+  gap: 22px;
+  margin: 0;
+}
+.post-card {
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+  padding: 22px 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color .15s, box-shadow .15s;
+}
+.post-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: var(--shadow-md);
+}
+.post-text { flex: 1; min-width: 0; }
+.post-title {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 0 0 10px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.post-meta {
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.post-meta .sep { color: #d1d5db; }
+.post-tldr {
+  background: linear-gradient(135deg, var(--warm-bg) 0%, var(--warm-bg-2) 100%);
+  border-left: 4px solid var(--warm);
+  border-radius: 10px;
+  padding: 14px 18px;
+  box-shadow: var(--shadow-sm);
+}
+.post-tldr-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #92400e;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.post-tldr-text {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #1f2937;
+  font-weight: 500;
+}
+.post-thumb {
+  width: 168px;
+  height: 94px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+footer.foot {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-soft);
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+footer.foot a { color: var(--muted); text-decoration: none; }
+footer.foot a:hover { color: var(--accent); }
+
+@media (max-width: 640px) {
+  .container { padding: 24px 18px 48px; }
+  .site-title { font-size: 26px; }
+  .post-card { flex-direction: column-reverse; padding: 18px; gap: 16px; }
+  .post-thumb { width: 100%; height: auto; max-height: 220px; }
+  .post-title { font-size: 17px; }
+}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<div class="container">
+
+<header class="site-head">
+<h1 class="site-title">LunarMission</h1>
+<p class="site-tagline">视频整理 · 摘要 · 笔记</p>
+<p class="site-corpus">目前收录：Edwin Chen / Surge AI · 3 篇</p>
+</header>
+
+<main class="posts">
+
+<a class="post-card" href="posts/2025-12-edwin-chen-lennys.html">
+<div class="post-text">
+<h2 class="post-title">The $1B Al company training ChatGPT, Claude &amp; Gemini on the path to responsible AGI | Edwin Chen</h2>
+<div class="post-meta">
+<span>Lenny&#x27;s Podcast</span><span class="sep">·</span>
+<span>1h 10m 31s</span><span class="sep">·</span>
+<span>2025-12-07</span>
+</div>
+<div class="post-tldr">
+<div class="post-tldr-label">TL;DR · 一句话摘要</div>
+<p class="post-tldr-text">Surge AI 创始人 Edwin Chen 分享如何用不到 100 人零融资做到 10 亿美元营收，并直言当前前沿大模型正被错误的排行榜和&quot;奉承式参与度&quot;指标带偏。</p>
+</div>
+</div>
+<img class="post-thumb" src="https://i.ytimg.com/vi/dduQeaqmpnI/maxresdefault.jpg" alt="Lenny's Podcast · Edwin Chen" loading="lazy">
+</a>
+
+<a class="post-card" href="posts/2025-09-surge-ai-cold-start-zh.html">
+<div class="post-text">
+<h2 class="post-title">不融資、不燒錢，Surge AI 如何冷啟動成功？| 如何從 1 人團隊做到估值 250 億美元？| 冷啟動教科書：Surge AI 創業全過程揭秘 | 冷啟動第一集</h2>
+<div class="post-meta">
+<span>Matt Talks Startups</span><span class="sep">·</span>
+<span>9m 53s</span><span class="sep">·</span>
+<span>2025-09-16</span>
+</div>
+<div class="post-tldr">
+<div class="post-tldr-label">TL;DR · 一句话摘要</div>
+<p class="post-tldr-text">Surge AI 创办人 Edwin Chen 以一人 MVP、零融资零广告的极致聚焦打法，靠资料品质打入 OpenAI、Anthropic 供应链，估值冲上 250 亿美元，成为冷启动教科书级案例。</p>
+</div>
+</div>
+<img class="post-thumb" src="https://i.ytimg.com/vi/pZj5cSLdteQ/maxresdefault.jpg" alt="Matt Talks Startups · Surge AI" loading="lazy">
+</a>
+
+<a class="post-card" href="posts/2025-07-edwin-chen-20vc.html">
+<div class="post-text">
+<h2 class="post-title">Surge CEO &amp; Co-Founder, Edwin Chen: Scaling to $1BN+ in Revenue with NO Funding</h2>
+<div class="post-meta">
+<span>20VC with Harry Stebbings</span><span class="sep">·</span>
+<span>1h 7m 41s</span><span class="sep">·</span>
+<span>2025-07-21</span>
+</div>
+<div class="post-tldr">
+<div class="post-tldr-label">TL;DR · 一句话摘要</div>
+<p class="post-tldr-text">Surge 创始人 Edwin Chen 分享如何用 120 人、零外部融资做到 10 亿美元营收：极致追求数据质量、拒绝官僚机器、用 MVP 和盈利驱动取代融资叙事。</p>
+</div>
+</div>
+<img class="post-thumb" src="https://i.ytimg.com/vi/ziqsNe1sLHw/maxresdefault.jpg" alt="20VC · Edwin Chen" loading="lazy">
+</a>
+
+</main>
+
+<footer class="foot">
+<span>© 2026 LunarMission</span>
+<a href="https://github.com/RunfengZhang/LunarMission" target="_blank" rel="noopener">GitHub ↗</a>
+</footer>
+
+</div>
+</body>
+</html>
