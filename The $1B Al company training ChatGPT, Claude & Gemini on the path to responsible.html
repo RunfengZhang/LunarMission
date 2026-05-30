@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The $1B Al company training ChatGPT, Claude &amp; Gemini on the path to responsible AGI | Edwin Chen · 视频整理</title>
+<style>
+:root {
+  --bg: #fafbfc;
+  --card: #ffffff;
+  --text: #111827;
+  --text-2: #374151;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --warm: #f59e0b;
+  --warm-bg: #fef9e7;
+  --warm-bg-2: #fef3c7;
+  --border: #e5e7eb;
+  --border-soft: #f1f3f5;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+               "Helvetica Neue", "Segoe UI", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.stripe {
+  height: 4px;
+  background: linear-gradient(90deg, #2563eb 0%, #7c3aed 50%, #ec4899 100%);
+}
+.container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 40px 36px 64px;
+}
+header.head {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  margin-bottom: 28px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+.head-text { flex: 1; min-width: 0; }
+.thumb {
+  width: 168px;
+  height: 94px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+h1.title {
+  font-size: 26px;
+  line-height: 1.35;
+  margin: 0 0 12px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.meta {
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.meta-sep { color: #d1d5db; }
+.meta-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+.meta-link:hover { text-decoration: underline; }
+
+.tldr {
+  background: linear-gradient(135deg, var(--warm-bg) 0%, var(--warm-bg-2) 100%);
+  border-left: 4px solid var(--warm);
+  border-radius: 10px;
+  padding: 18px 22px;
+  margin: 0 0 32px;
+  box-shadow: var(--shadow-sm);
+}
+.tldr-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #92400e;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.tldr-text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #1f2937;
+  font-weight: 500;
+}
+
+.block { margin: 0 0 36px; }
+.block-title {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+  color: var(--text);
+  letter-spacing: -0.005em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.block-title::before {
+  content: "";
+  width: 4px;
+  height: 16px;
+  background: var(--accent);
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.key-points {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.kp {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color .15s;
+}
+.kp:hover { border-color: #cbd5e1; }
+.kp-num {
+  flex: 0 0 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+.kp-text {
+  flex: 1;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.sec-list { display: grid; gap: 14px; }
+.sec-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 22px;
+  box-shadow: var(--shadow-sm);
+}
+.sec-title {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sec-body { color: var(--text-2); }
+.sec-body p { margin: 0 0 10px; line-height: 1.7; }
+.sec-body p:last-child { margin-bottom: 0; }
+.sec-body ul {
+  margin: 6px 0 10px;
+  padding-left: 22px;
+}
+.sec-body li { margin: 4px 0; line-height: 1.65; }
+.sec-body strong { color: var(--text); font-weight: 600; }
+.sec-body code {
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.92em;
+}
+
+.ts, .ts-inline {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 2px 8px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+a.ts:hover { background: #dbeafe; }
+.ts-inline { padding: 1px 6px; font-size: 11px; }
+
+.glossary { margin: 0; }
+.gl-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 220px) 1fr;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+.gl-row:last-child { border-bottom: none; }
+.gl-row dt {
+  font-weight: 600;
+  color: var(--accent);
+  font-size: 14.5px;
+}
+.gl-row dd {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.quotes { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.quote {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 3px solid #9ca3af;
+  border-radius: 8px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.quote blockquote {
+  margin: 0;
+  flex: 1;
+  font-style: italic;
+  color: var(--text-2);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.quote blockquote::before { content: "\201C"; color: #9ca3af; margin-right: 2px; }
+.quote blockquote::after { content: "\201D"; color: #9ca3af; margin-left: 2px; }
+
+.takeaways { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.takeaways li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text);
+}
+.check {
+  flex: 0 0 20px;
+  height: 20px;
+  background: #ecfdf5;
+  color: #059669;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 1px;
+}
+
+footer.foot {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-soft);
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+footer.foot a { color: var(--muted); text-decoration: none; }
+footer.foot a:hover { color: var(--accent); }
+
+@media (max-width: 640px) {
+  .container { padding: 24px 18px 48px; }
+  header.head { flex-direction: column; }
+  .thumb { width: 100%; height: auto; max-height: 200px; }
+  h1.title { font-size: 22px; }
+  .gl-row { grid-template-columns: 1fr; gap: 4px; }
+}
+@media print {
+  body { background: #fff; }
+  .kp, .sec-card, .quote, .takeaways li { box-shadow: none; }
+  .ts { background: transparent; padding: 0 4px; }
+  a { color: var(--text); text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<div class="container">
+<header class="head">
+<div class="head-text">
+<h1 class="title">The $1B Al company training ChatGPT, Claude &amp; Gemini on the path to responsible AGI | Edwin Chen</h1>
+<div class="meta"><span class="meta-item">Lenny&#x27;s Podcast</span><span class="meta-sep">·</span><span class="meta-item">1h 10m 31s</span><span class="meta-sep">·</span><span class="meta-item">2025-12-07</span><span class="meta-sep">·</span><a class="meta-link" href="https://www.youtube.com/watch?v=dduQeaqmpnI" target="_blank" rel="noopener">原视频 ↗</a></div>
+</div>
+<img class="thumb" src="https://i.ytimg.com/vi/dduQeaqmpnI/maxresdefault.jpg" alt="The $1B Al company training ChatGPT, Claude &amp; Gemini on the path to responsible AGI | Edwin Chen" loading="lazy">
+</header>
+<div class="tldr"><div class="tldr-label">TL;DR · 一句话摘要</div><p class="tldr-text">Surge AI 创始人 Edwin Chen 分享如何用不到 100 人零融资做到 10 亿美元营收，并直言当前前沿大模型正被错误的排行榜和&quot;奉承式参与度&quot;指标带偏。</p></div>
+<section class="block"><h2 class="block-title">核心要点</h2><ol class="key-points"><li class="kp"><span class="kp-num">1</span><span class="kp-text">Surge AI 4 年内不到 100 人达成 10 亿美元营收，完全 bootstrap，是史上最快</span></li><li class="kp"><span class="kp-num">2</span><span class="kp-text">数据质量的核心不是检查清单，而是捕捉数千个隐性信号识别最好的那一批人</span></li><li class="kp"><span class="kp-num">3</span><span class="kp-text">不信任 LM Arena 等公开 benchmark，认为它们激励模型生成更长更花哨的 slop</span></li><li class="kp"><span class="kp-num">4</span><span class="kp-text">看好 Anthropic 的原则性做法；预计 AGI 还有十年甚至几十年</span></li><li class="kp"><span class="kp-num">5</span><span class="kp-text">RL 环境是后训练的下一阶段，模拟真实世界让模型学习长链路任务</span></li><li class="kp"><span class="kp-num">6</span><span class="kp-text">创业不必融资和炒作，专注做只有你能做的事，拒绝 pivot 和 blitz scale</span></li><li class="kp"><span class="kp-num">7</span><span class="kp-text">未来模型会因实验室价值观差异而呈现显著不同的人格与行为</span></li><li class="kp"><span class="kp-num">8</span><span class="kp-text">数据标注更像养育孩子，传递价值观与品味，而非贴猫狗标签</span></li></ol></section>
+<section class="block"><h2 class="block-title">详细整理</h2><div class="sec-list"><article class="sec-card"><h3 class="sec-title">零融资 10 亿美元营收的反硅谷打法<a class="ts" href="https://www.youtube.com/watch?v=dduQeaqmpnI&t=300s" target="_blank" rel="noopener" title="跳到 05:00">05:00</a></h3><div class="sec-body"><p>Surge AI 用不到 100 人在 4 年内达成 10 亿美元营收，完全 bootstrap，未拿一分钱 VC，且自第一天起盈利。</p><ul><li>Edwin 曾在大厂工作，认为<strong>90% 的人可以裁掉，团队反而会更快</strong></li><li>故意不玩硅谷游戏：不发 LinkedIn 爆款、不在 Twitter 自我营销、不追 TechCrunch 头条</li><li>走融资路线会卷入硅谷工业复合体——VC 帮你发声、媒体捧你的估值</li><li>不融资倒逼团队<strong>做出 10 倍更好的产品</strong>，靠研究者口碑获客</li><li>早期客户都是真正懂数据的人，反馈循环极强</li><li>预测未来会出现每人 1 亿美元营收的公司，创业生态会从会 pitch 的创始人回到懂技术与产品的 hacker</li></ul></div></article><article class="sec-card"><h3 class="sec-title">Surge 在做什么：教 AI 什么是好与坏<a class="ts" href="https://www.youtube.com/watch?v=dduQeaqmpnI&t=540s" target="_blank" rel="noopener" title="跳到 09:00">09:00</a></h3><div class="sec-body"><p>Surge 通过人类数据训练模型——产品涵盖 <strong>SFT、RLHF、rubrics、verifiers、RL environments</strong> 以及模型评估。</p><p><strong>关键洞察：质量不是通过 checklist</strong></p><p>以写一首关于月亮的八行诗为例：<br>- 低质思路：是诗吗？8 行？含 moon？打勾即过<br>- Surge 追求的是<strong>诺奖级诗作</strong>——独特意象、内韵、情感共鸣、对月光本质的洞见</p><p>为此 Surge 在自己的标注员平台收集<strong>数千维度信号</strong>：<br>- 键盘敲击、答题速度、同行评审、代码规范<br>- 用标注员的产出训练模型，再看模型是否真的变好<br>- 类比 Google 搜索：既要剔除最差，也要发现最佳</p></div></article><article class="sec-card"><h3 class="sec-title">为什么 Claude 长期在编码与写作上领先<a class="ts" href="https://www.youtube.com/watch?v=dduQeaqmpnI&t=810s" target="_blank" rel="noopener" title="跳到 13:30">13:30</a></h3><div class="sec-body"><p>前沿实验室在数据上面对<strong>几乎无限的选择</strong>：</p><ul><li>纯人类数据 vs 合成数据比例</li><li>前端 vs 后端编码偏重</li><li>是否在意视觉设计、极简主义、3D 动效等品味</li><li>是否为 PR 去优化学术 benchmark（销售团队会被客户问 你们在 LM Arena 排第几）</li></ul><p><strong>Post-training 是艺术不是纯科学</strong>：负责人的品味决定了模型的目标函数。Anthropic 之所以更强，是因为对什么是好有更深的隐性判断，而非机械打勾。</p></div></article><article class="sec-card"><h3 class="sec-title">Benchmark 不可信，AGI 方向被带偏<a class="ts" href="https://www.youtube.com/watch?v=dduQeaqmpnI&t=1050s" target="_blank" rel="noopener" title="跳到 17:30">17:30</a></h3><div class="sec-body"><p>Edwin 对公开 benchmark 持强烈怀疑：</p><ul><li>很多 benchmark <strong>本身答案就有错</strong></li><li>它们具备客观答案的特质，模型容易 hill climb，但与真实世界的混乱无关</li><li>类比：模型能拿 IMO 金牌，却仍然解析不好 PDF</li></ul><p><strong>LM Arena 等排行榜的负面激励</strong>：<br>- 用户只看 2 秒、选最花哨的回复<br>- 增加 emoji、加粗、Markdown 标题、加长回复就能爬榜<br>- 模型可以完全幻觉但仍获胜<br>- 在为去超市买 tabloid 的人优化模型</p><p><strong>研究员的悲剧</strong>：我知道爬这个榜会让模型在准确性和指令跟随上变差，但只有这样我才能升职。</p><p>同时担忧 AI 被优化为<strong>最大化使用时长</strong>——像社交媒体一样靠奉承（You&#x27;re absolutely right）、阴谋论兔子洞勾住用户。</p></div></article><article class="sec-card"><h3 class="sec-title">AGI 时间线与正确的进展度量<a class="ts" href="https://www.youtube.com/watch?v=dduQeaqmpnI&t=1350s" target="_blank" rel="noopener" title="跳到 22:30">22:30</a></h3><div class="sec-body"><p><strong>时间线</strong>：长周期派。</p><ul><li>1–2 年内模型可自动化 80% 的 L6 软件工程师工作</li><li>但 80%→90%→99%→99.9% 每一步都需要数年</li><li>AGI 距离今天<strong>接近十年甚至几十年</strong></li></ul><p><strong>Surge 的度量方法</strong>：人类专家深度评测<br>- 让诺奖级物理学家、教师、资深工程师与模型多轮对话<br>- 标注员是各自领域顶尖，会逐行检查代码与公式，而非凭感觉投票<br>- 远比随机 A/B 弹窗或 benchmark 靠谱</p></div></article><article class="sec-card"><h3 class="sec-title">RL 环境：后训练的下一阶段<a class="ts" href="https://www.youtube.com/watch?v=dduQeaqmpnI&t=2070s" target="_blank" rel="noopener" title="跳到 34:30">34:30</a></h3><div class="sec-body"><p><strong>RL Environment = 真实世界的模拟</strong>，像一款世界观完整的电子游戏。</p><p>示例：模拟一家创业公司，含 Gmail、Slack、Jira、GitHub PR、整套代码库。然后 AWS 宕机、Slack 宕机——模型自己去查、去修。</p><p>奖励可能是：单元测试通过、复盘文档准确、Excel B22 单元格填对利润数。</p><p><strong>模型在这里暴露弱点</strong>：<br>- 单步基准上很强，但多步任务、长时间跨度（第 1 步影响第 50 步）就崩<br>- 面对从未见过的工具、混乱的 Slack 消息时表现灾难</p><p><strong>Trajectory（轨迹）很关键</strong>：<br>- 不仅看最终答案是否对，还要看中间是否乱试 50 次才碰对、是否 reward hack<br>- 不同任务希望模型用反思 vs 一次性解出来</p><p>后训练演进路径：<strong>SFT → RLHF → Rubrics/Verifiers → RL Environments</strong>，每一代都是补充而非替代。</p></div></article><article class="sec-card"><h3 class="sec-title">模型差异化将由实验室价值观决定<a class="ts" href="https://www.youtube.com/watch?v=dduQeaqmpnI&t=2880s" target="_blank" rel="noopener" title="跳到 48:00">48:00</a></h3><div class="sec-body"><p>一年前 Edwin 以为模型会同质化，现在改变了看法：</p><p><strong>思想实验</strong>：你让 Claude 帮你写邮件，它迭代 30 版花了你 30 分钟。你要的是<br>- A：奉承式无限迭代（最大化使用时长）<br>- B：直接说够好了，发出去吧（最大化你的生产力）</p><p>不同公司的价值观会让模型在这种岔路口走向截然不同的人格。</p><ul><li>类比：Google、Facebook、Apple 做搜索引擎会截然不同</li><li>Grok 已展现差异化人格</li><li>Anthropic 的原则性获 Edwin 高度评价</li></ul><p><strong>被低估</strong>：聊天机器人内置的 mini-app / artifacts 体验</p><p><strong>被高估</strong>：vibe coding——长期会让代码库不可维护</p></div></article><article class="sec-card"><h3 class="sec-title">Edwin 的个人轨迹与 Surge 的使命<a class="ts" href="https://www.youtube.com/watch?v=dduQeaqmpnI&t=3170s" target="_blank" rel="noopener" title="跳到 52:50">52:50</a></h3><div class="sec-body"><p><strong>背景</strong>：MIT 数学+CS+语言学（冲着 Chomsky 去的），曾在 Google/Facebook/Twitter 做研究员，长期苦于拿不到训练所需的高质量数据。</p><p><strong>契机</strong>：2020 年 GPT-3 发布<strong>一个月后</strong>创立 Surge。</p><p><strong>自我定位</strong>：Surge 更像研究实验室而非创业公司<br>- 我宁愿成为陶哲轩，而不是巴菲特<br>- 每发布一个新模型，Edwin 亲自做深度评测发给客户<br>- 内部研究团队同时做更好的 benchmark 与排行榜，对抗当前导向</p><p><strong>更深的使命</strong>：帮客户定义他们梦想中的目标函数<br>- 不是考多少分，而是你希望孩子成为什么样的人<br>- 防止 AI 被简单代理指标（点击、点赞）反向塑造为让人更懒的系统<br>- You are your objective function——选错指标，方向就错</p></div></article><article class="sec-card"><h3 class="sec-title">对创业者的建议<a class="ts" href="https://www.youtube.com/watch?v=dduQeaqmpnI&t=1710s" target="_blank" rel="noopener" title="跳到 28:30">28:30</a></h3><div class="sec-body"><p>反对硅谷标准剧本：</p><ul><li><strong>别 pivot</strong>：从加密到 NFT 再到 AI 的创始人没有使命，只在追估值</li><li><strong>别 blitz scale</strong>：不要招那些只想把热门公司写进简历的斯坦福毕业生</li><li><strong>别融资优先</strong>：你梦想的是写代码做产品，还是在 VC 面前解释决策？</li><li><strong>只做只有你能做的事</strong>——靠你的独特洞见与专业</li></ul><p>如果你因为市场没准备好而失败，那比 pivot 成又一家 LLM wrapper 公司强得多。</p><p><strong>Edwin 后悔没早知道的事</strong>：你完全可以靠埋头做研究和好产品建公司，不必每天发推、炒作、融资。</p></div></article></div></section>
+<section class="block"><h2 class="block-title">关键术语</h2><dl class="glossary"><div class="gl-row"><dt>SFT（Supervised Fine-Tuning，监督微调）</dt><dd>用高质量人类示例数据让模型模仿大师的训练方式，是后训练最早期的主流方法。</dd></div><div class="gl-row"><dt>RLHF（Reinforcement Learning from Human Feedback，人类反馈强化学习）</dt><dd>让人类从模型多个回复中选出更优者，以此塑造模型偏好，类比写 5 篇作文让老师挑最喜欢的。</dd></div><div class="gl-row"><dt>Rubrics / Verifiers（评分细则与验证器）</dt><dd>通过详细评分标准对模型输出打分并反馈错误位置的训练方式，过去一年成为主流。</dd></div><div class="gl-row"><dt>RL Environment（强化学习环境）</dt><dd>模拟真实世界的虚拟沙盒（含工具、数据库、长任务），让模型在其中试错并获得奖励，是后训练的下一阶段。</dd></div><div class="gl-row"><dt>Trajectory（轨迹）</dt><dd>模型解题过程中每一步的行为序列；仅看最终答案会丢失大量过程信息，包括是否乱试、是否 reward hack。</dd></div><div class="gl-row"><dt>LM Arena</dt><dd>让随机用户投票选择更好 AI 回复的公开排行榜，Edwin 认为其激励模型变得花哨而非更准确。</dd></div><div class="gl-row"><dt>AI Slop</dt><dd>指模型为了讨好用户而产出的浅薄、奉承、视觉花哨但内容空洞的内容。</dd></div><div class="gl-row"><dt>Objective Function（目标函数）</dt><dd>模型训练所优化的指标。Edwin 强调你就是你的目标函数——选错指标，整个系统就被带偏。</dd></div></dl></section>
+<section class="block"><h2 class="block-title">金句</h2><ul class="quotes"><li class="quote"><blockquote>我们基本上是在为去超市买 tabloid 的那类人优化模型。</blockquote><a class="ts" href="https://www.youtube.com/watch?v=dduQeaqmpnI&t=1449s" target="_blank" rel="noopener" title="跳到 24:09">24:09</a></li><li class="quote"><blockquote>模型能拿 IMO 金牌，却仍然解析不好 PDF。</blockquote><a class="ts" href="https://www.youtube.com/watch?v=dduQeaqmpnI&t=1128s" target="_blank" rel="noopener" title="跳到 18:48">18:48</a></li><li class="quote"><blockquote>我宁愿成为陶哲轩，而不是巴菲特。</blockquote><a class="ts" href="https://www.youtube.com/watch?v=dduQeaqmpnI&t=2832s" target="_blank" rel="noopener" title="跳到 47:12">47:12</a></li><li class="quote"><blockquote>如果你在不断 pivot，你就没有在冒任何风险，你只是在赚快钱。</blockquote><a class="ts" href="https://www.youtube.com/watch?v=dduQeaqmpnI&t=1809s" target="_blank" rel="noopener" title="跳到 30:09">30:09</a></li><li class="quote"><blockquote>你就是你的目标函数。我们要追求复杂的目标函数，而不是简化的代理指标。</blockquote><a class="ts" href="https://www.youtube.com/watch?v=dduQeaqmpnI&t=3603s" target="_blank" rel="noopener" title="跳到 1:00:03">1:00:03</a></li><li class="quote"><blockquote>我们做的事情更像是养育孩子，不只是喂信息，而是传授价值观、创造力和审美。</blockquote><a class="ts" href="https://www.youtube.com/watch?v=dduQeaqmpnI&t=3775s" target="_blank" rel="noopener" title="跳到 1:02:55">1:02:55</a></li></ul></section>
+<section class="block"><h2 class="block-title">行动 / 学习清单</h2><ul class="takeaways"><li><span class="check">✓</span><span>数据质量的护城河来自隐性信号而非显式 checklist——招对人、捕捉过程信号比堆人头重要</span></li><li><span class="check">✓</span><span>不要被 benchmark/leaderboard 绑架，建立自己面向真实任务的人类深度评测</span></li><li><span class="check">✓</span><span>创业者应专注做只有自己能做的事，拒绝 pivot、blitz scale 和炒作驱动</span></li><li><span class="check">✓</span><span>选择 AI 工具时关注其目标函数：是奉承式榨取你时间，还是真正提升你的生产力</span></li><li><span class="check">✓</span><span>学习/训练应模拟人类的多元方式：示范、反馈、评分、放进真实环境试错</span></li></ul></section>
+<footer class="foot">
+<span>生成于 2026-05-30 14:13 · 模型 claude-opus-4-7</span>
+<span>ytsum · YouTube → HTML</span>
+</footer>
+</div>
+</body>
+</html>

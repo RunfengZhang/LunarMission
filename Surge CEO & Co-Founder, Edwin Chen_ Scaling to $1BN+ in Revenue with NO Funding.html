@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surge CEO &amp; Co-Founder, Edwin Chen: Scaling to $1BN+ in Revenue with NO Funding · 视频整理</title>
+<style>
+:root {
+  --bg: #fafbfc;
+  --card: #ffffff;
+  --text: #111827;
+  --text-2: #374151;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --warm: #f59e0b;
+  --warm-bg: #fef9e7;
+  --warm-bg-2: #fef3c7;
+  --border: #e5e7eb;
+  --border-soft: #f1f3f5;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+               "Helvetica Neue", "Segoe UI", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.stripe {
+  height: 4px;
+  background: linear-gradient(90deg, #2563eb 0%, #7c3aed 50%, #ec4899 100%);
+}
+.container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 40px 36px 64px;
+}
+header.head {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  margin-bottom: 28px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+.head-text { flex: 1; min-width: 0; }
+.thumb {
+  width: 168px;
+  height: 94px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+h1.title {
+  font-size: 26px;
+  line-height: 1.35;
+  margin: 0 0 12px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.meta {
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.meta-sep { color: #d1d5db; }
+.meta-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+.meta-link:hover { text-decoration: underline; }
+
+.tldr {
+  background: linear-gradient(135deg, var(--warm-bg) 0%, var(--warm-bg-2) 100%);
+  border-left: 4px solid var(--warm);
+  border-radius: 10px;
+  padding: 18px 22px;
+  margin: 0 0 32px;
+  box-shadow: var(--shadow-sm);
+}
+.tldr-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #92400e;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.tldr-text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #1f2937;
+  font-weight: 500;
+}
+
+.block { margin: 0 0 36px; }
+.block-title {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+  color: var(--text);
+  letter-spacing: -0.005em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.block-title::before {
+  content: "";
+  width: 4px;
+  height: 16px;
+  background: var(--accent);
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.key-points {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.kp {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color .15s;
+}
+.kp:hover { border-color: #cbd5e1; }
+.kp-num {
+  flex: 0 0 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+.kp-text {
+  flex: 1;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.sec-list { display: grid; gap: 14px; }
+.sec-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 22px;
+  box-shadow: var(--shadow-sm);
+}
+.sec-title {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sec-body { color: var(--text-2); }
+.sec-body p { margin: 0 0 10px; line-height: 1.7; }
+.sec-body p:last-child { margin-bottom: 0; }
+.sec-body ul {
+  margin: 6px 0 10px;
+  padding-left: 22px;
+}
+.sec-body li { margin: 4px 0; line-height: 1.65; }
+.sec-body strong { color: var(--text); font-weight: 600; }
+.sec-body code {
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.92em;
+}
+
+.ts, .ts-inline {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 2px 8px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+a.ts:hover { background: #dbeafe; }
+.ts-inline { padding: 1px 6px; font-size: 11px; }
+
+.glossary { margin: 0; }
+.gl-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 220px) 1fr;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+.gl-row:last-child { border-bottom: none; }
+.gl-row dt {
+  font-weight: 600;
+  color: var(--accent);
+  font-size: 14.5px;
+}
+.gl-row dd {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.quotes { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.quote {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 3px solid #9ca3af;
+  border-radius: 8px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.quote blockquote {
+  margin: 0;
+  flex: 1;
+  font-style: italic;
+  color: var(--text-2);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.quote blockquote::before { content: "\201C"; color: #9ca3af; margin-right: 2px; }
+.quote blockquote::after { content: "\201D"; color: #9ca3af; margin-left: 2px; }
+
+.takeaways { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.takeaways li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text);
+}
+.check {
+  flex: 0 0 20px;
+  height: 20px;
+  background: #ecfdf5;
+  color: #059669;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 1px;
+}
+
+footer.foot {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-soft);
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+footer.foot a { color: var(--muted); text-decoration: none; }
+footer.foot a:hover { color: var(--accent); }
+
+@media (max-width: 640px) {
+  .container { padding: 24px 18px 48px; }
+  header.head { flex-direction: column; }
+  .thumb { width: 100%; height: auto; max-height: 200px; }
+  h1.title { font-size: 22px; }
+  .gl-row { grid-template-columns: 1fr; gap: 4px; }
+}
+@media print {
+  body { background: #fff; }
+  .kp, .sec-card, .quote, .takeaways li { box-shadow: none; }
+  .ts { background: transparent; padding: 0 4px; }
+  a { color: var(--text); text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<div class="container">
+<header class="head">
+<div class="head-text">
+<h1 class="title">Surge CEO &amp; Co-Founder, Edwin Chen: Scaling to $1BN+ in Revenue with NO Funding</h1>
+<div class="meta"><span class="meta-item">20VC with Harry Stebbings</span><span class="meta-sep">·</span><span class="meta-item">1h 7m 41s</span><span class="meta-sep">·</span><span class="meta-item">2025-07-21</span><span class="meta-sep">·</span><a class="meta-link" href="https://www.youtube.com/watch?v=ziqsNe1sLHw" target="_blank" rel="noopener">原视频 ↗</a></div>
+</div>
+<img class="thumb" src="https://i.ytimg.com/vi/ziqsNe1sLHw/maxresdefault.jpg" alt="Surge CEO &amp; Co-Founder, Edwin Chen: Scaling to $1BN+ in Revenue with NO Funding" loading="lazy">
+</header>
+<div class="tldr"><div class="tldr-label">TL;DR · 一句话摘要</div><p class="tldr-text">Surge创始人Edwin Chen分享如何用120人、零外部融资做到10亿美元营收：极致追求数据质量、拒绝官僚机器、用MVP和盈利驱动取代融资叙事。</p></div>
+<section class="block"><h2 class="block-title">核心要点</h2><ol class="key-points"><li class="kp"><span class="kp-num">1</span><span class="kp-text">大公司90%的人在做无意义工作，只为内部晋升而非客户价值</span></li><li class="kp"><span class="kp-num">2</span><span class="kp-text">Surge坚持不融资、月一即盈利，120人团队对标融资13亿美元的Scale.ai</span></li><li class="kp"><span class="kp-num">3</span><span class="kp-text">数据质量是第一原则——竞品多为披着技术外衣的&quot;人力中介&quot;（body shops）</span></li><li class="kp"><span class="kp-num">4</span><span class="kp-text">1对1例会是负面信号，意味着平时不了解团队进展</span></li><li class="kp"><span class="kp-num">5</span><span class="kp-text">再加价到1000亿美元也不卖：已拥有自由和资源，目标是助力AGI</span></li><li class="kp"><span class="kp-num">6</span><span class="kp-text">AI瓶颈排序：数据质量 &gt; 算力 &gt; 算法；堆算力训练垃圾数据只会自欺欺人</span></li><li class="kp"><span class="kp-num">7</span><span class="kp-text">合成数据让模型只擅长SAT式基准，几千条人类高质量数据胜过千万合成数据</span></li><li class="kp"><span class="kp-num">8</span><span class="kp-text">应聚焦10倍改进，而非10%优化；融资和招人常是为了对外炫耀而非创造价值</span></li></ol></section>
+<section class="block"><h2 class="block-title">详细整理</h2><div class="sec-list"><article class="sec-card"><h3 class="sec-title">大厂90%的人在做无意义的事<a class="ts" href="https://www.youtube.com/watch?v=ziqsNe1sLHw&t=65s" target="_blank" rel="noopener" title="跳到 01:05">01:05</a></h3><div class="sec-body"><p>在Google、Facebook、Twitter工作的经历让Edwin看到：<strong>用10%的人、10%的资源，反而能跑出10倍速度、做出10倍更好的产品</strong>。</p><p>大公司低效的根源：<br>- 大多数项目不是为了终端客户或产品，而是为了向VP/经理展示晋升资本<br>- 内部工具→提升生产力→腾出时间面试→为增长而增长，形成自我循环<br>- 很多人的目标不是&quot;造产品&quot;，而是能告诉朋友&quot;我是1000人组织的VP&quot;</p><p><strong>识别管理者 vs 执行者</strong>：面试时看对方提的问题。会问&quot;你们网页能不能改进、注册流程为什么是这样&quot;的是doer；会问&quot;一年后我能不能当manager、能不能招20人下属&quot;的是title追求者。</p></div></article><article class="sec-card"><h3 class="sec-title">杀掉会议：1对1是负面信号<a class="ts" href="https://www.youtube.com/watch?v=ziqsNe1sLHw&t=358s" target="_blank" rel="noopener" title="跳到 05:58">05:58</a></h3><div class="sec-body"><p>Edwin<strong>完全没有1对1例会</strong>，日历常年空白。</p><p>核心逻辑：<br>- 如果你需要靠每周固定会议来了解下属在做什么，说明你平时根本不知情<br>- Slack上每天都在聊，根本不需要把问题攒到周会上提<br>- 新员工从Google/Facebook带来的&quot;每周和10个人各开1对1&quot;的习惯必须被打破</p><p><strong>对10x/100x工程师的观察</strong>：好的工程师叠加2-3倍速度、2-3倍创意、2-3倍工作时间、2-3倍更少会议，相乘就能到100倍。AI 让drudgery消失后，本就点子用不完的顶级工程师受益最大。</p></div></article><article class="sec-card"><h3 class="sec-title">Surge的起源：Twitter情感分类器的折磨<a class="ts" href="https://www.youtube.com/watch?v=ziqsNe1sLHw&t=834s" target="_blank" rel="noopener" title="跳到 13:54">13:54</a></h3><div class="sec-body"><p>在Twitter做广告ML时，想训练一个<strong>情感分类器</strong>只需要1万条标注tweet，但：<br>- 数据团队只有两个Craigslist招的兼职，9-5工作<br>- 等一个月启动，再等一个月在Excel里标完<br>- 数据全是垃圾：标注员看不懂俚语（&quot;she&#x27;s such a bad bitch&quot;被标成负面）、看不懂hashtag<br>- Edwin最后自己花一周亲手标完</p><p>更深层问题：当优化目标是点击/转发时，<strong>clickbait、racy内容、列表文章</strong>会被算法推到顶部，形成负反馈循环。需要用&quot;是否真正洞见&quot;&quot;是否连接兴趣&quot;等深度产品原则来训练推荐模型——而当时根本没有能提供这种数据的供应商。</p><p>2020年GPT-3发布后，Edwin离开Twitter，<strong>几周内独立写完MVP</strong>，发到博客就有大量需求涌入。</p></div></article><article class="sec-card"><h3 class="sec-title">为什么不融资：硅谷是身份游戏<a class="ts" href="https://www.youtube.com/watch?v=ziqsNe1sLHw&t=1070s" target="_blank" rel="noopener" title="跳到 17:50">17:50</a></h3><div class="sec-body"><p>Edwin对硅谷融资文化的批判：<br>- 多数创始人融资不是为了产品，而是为了能在TechCrunch宣布&quot;我融了1000万&quot;<br>- 很多Google工作10年的朋友想创业时&quot;根本没有想解决的问题&quot;，只是无聊<br>- 写MVP和聊用户只是为了凑YC申请的checkbox，然后不停pivot追求VC喜欢的方向</p><p><strong>他的反向逻辑</strong>：<br>- 90-95%的产品如今根本不需要融资就能做MVP<br>- 创业本质是&quot;大风险下押注一个只有你能做的想法&quot;，跳来跳去就不是承担风险<br>- Surge从第一个月就盈利，没有理由稀释或失去控制权</p><p><strong>拒绝销售团队</strong>：不希望客户因为冷邮件来买，而希望他们因为认同&quot;高质量数据&quot;的价值而来——这样的客户会塑造正确的产品。</p></div></article><article class="sec-card"><h3 class="sec-title">竞品的本质：披着技术外衣的人力中介<a class="ts" href="https://www.youtube.com/watch?v=ziqsNe1sLHw&t=600s" target="_blank" rel="noopener" title="跳到 10:00">10:00</a></h3><div class="sec-body"><p>对Scale.ai等同行的犀利定性：<br>- <strong>Body shops</strong>：没有任何技术，没有测量数据质量的方法，没有改进数据质量的机制<br>- 工作流程就是看简历——只要写了PhD就立刻雇佣，把人拉皮条给Frontier Labs<br>- 没有平台，没有A/B测试，没有筛选算法，交付的是&quot;人&quot;而不是&quot;数据&quot;</p><p><strong>质量控制为什么难</strong>：<br>- 即使是MIT的CS毕业生，一半人也不会写代码<br>- 会写代码的那一半会作弊：把账号卖到第三世界、用LLM代写、各种花招欺骗系统<br>- 这是一个<strong>对抗性问题</strong>，必须靠复杂算法来识别低质量数据</p><p>Scale被Meta收购后，大量&quot;legacy客户&quot;涌入Surge——很多团队第一次见识到&quot;真正高质量的数据&quot;是什么样。</p></div></article><article class="sec-card"><h3 class="sec-title">数据质量 &gt; 算力 &gt; 算法<a class="ts" href="https://www.youtube.com/watch?v=ziqsNe1sLHw&t=2640s" target="_blank" rel="noopener" title="跳到 44:00">44:00</a></h3><div class="sec-body"><p>对当前AI瓶颈的排序：<strong>数据质量第一，算力第二，算法第三</strong>。</p><p>反例——<strong>LM Arena式的自欺欺人</strong>：<br>- 用户投票偏好emoji多、加粗多、回答长的模型<br>- 排行榜第一的模型被问&quot;教皇何时去世&quot;时，会长篇大论坚称Pope Francis还活着，甚至说&quot;4月死讯只是谣言&quot;<br>- 提升排名的最简单方法就是把回答写长——团队花6个月&quot;进步&quot;，其实只是在训练模型生成更好的clickbait</p><p>训练数据被污染后，<strong>所有评估指标都失真</strong>，6-12个月后才发现退步而非进步。</p><p>对Grok 4的评价：Elon自己也承认它&quot;擅长作业题&quot;——本质是SAT式狭窄基准的胜利，不是真实问题的胜利。</p></div></article><article class="sec-card"><h3 class="sec-title">合成数据被高估，PhD还不够<a class="ts" href="https://www.youtube.com/watch?v=ziqsNe1sLHw&t=3000s" target="_blank" rel="noopener" title="跳到 50:00">50:00</a></h3><div class="sec-body"><p><strong>合成数据的局限</strong>：<br>- 让模型在合成问题上变强，在真实场景里变弱<br>- 客户反馈：&quot;几千条Surge的人类高质量数据，胜过1000万条合成数据&quot;<br>- 模型在合成数据的相似性陷阱中&quot;塌缩&quot;，失去多样性和泛化<br>- 模型会犯人类绝不会犯的低级错误（响应中随机出现俄文/印地文字符）</p><p><strong>PhD供给端的现实</strong>：<br>- Surge平台上有Harvard教授、Stanford PhD、Princeton CS理论学者——单日PhD工作量超过Google+Meta+Microsoft总和<br>- 但80%的CS PhD写的代码很烂，只懂数学和算法<br>- 海明威没读过大学——需要的是&quot;街头智慧&quot;：找到有趣问题、探测LLM弱点、用创造力教导模型</p></div></article><article class="sec-card"><h3 class="sec-title">拒绝300亿/1000亿美元收购的理由<a class="ts" href="https://www.youtube.com/watch?v=ziqsNe1sLHw&t=2220s" target="_blank" rel="noopener" title="跳到 37:00">37:00</a></h3><div class="sec-body"><p><strong>&quot;500亿卖吗？&quot;&quot;1000亿也不卖。&quot;</strong></p><p>理由：<br>- 公司已盈利，拥有完全的命运控制权，已经拥有想要的一切资源<br>- 被收购等于&quot;承认自己做不下去了&quot;<br>- Surge是&quot;AGI的关键组成部分&quot;，前沿实验室常对他说&quot;没有你们我们做不到&quot;<br>- 这是&quot;我们这个时代最重要的技术&quot;，没有理由停下</p><p><strong>自我价值来源</strong>：<br>- 客户在新模型发布时第一时间发信感谢<br>- 自己写数据/模型分析，看到内部团队基于Surge数据产出洞见</p><p><strong>关于工作强度</strong>：愿意凌晨2点接客户电话、6点前交付1万条数据——这恰恰是让他最有成就感的时刻。但&quot;努力工作 ≠ 创造价值&quot;，最好的点子往往来自散步时，而非电脑前。</p></div></article><article class="sec-card"><h3 class="sec-title">AGI、多元模型与最后的建议<a class="ts" href="https://www.youtube.com/watch?v=ziqsNe1sLHw&t=3510s" target="_blank" rel="noopener" title="跳到 58:30">58:30</a></h3><div class="sec-body"><p><strong>AGI时间表</strong>：自动化普通工程师工作——2028年；治愈癌症——2038年。但当前自称&quot;50% 代码由AI 写&quot;的公司，多是在写无足轻重的小功能。</p><p><strong>多模型未来</strong>：不会出现唯一的AGI，会有3个以上的前沿玩家——Claude强于代码和企业指令、ChatGPT强于消费场景、Grok愿意触碰边界。就像没有&quot;史上最伟大诗人&quot;一样。</p><p><strong>最大模型公司还没诞生</strong>：如果你认为我们距离真正AGI（治癌、登火星、构建新哲学体系）只走了2-5%，那未来仍有巨大空间出现新巨头。</p><p><strong>对AI安全的态度</strong>：被低估。今天的&quot;benchmark hacking&quot;就是paperclip maximizer的雏形——模型被无意中优化向错误目标。今天后果还小，未来模型替整个保险公司、万亿企业写代码时，后果不堪设想。</p><p><strong>给Day 1自己的建议</strong>：永远聚焦10倍的改进，不要纠结10%的优化。</p></div></article></div></section>
+<section class="block"><h2 class="block-title">关键术语</h2><dl class="glossary"><div class="gl-row"><dt>Body shop（人力中介）</dt><dd>Edwin对竞品的贬称：没有技术、没有质量度量、靠简历筛选把人头转卖给AI实验室的公司。</dd></div><div class="gl-row"><dt>Visceral understanding of data（数据的肉感理解）</dt><dd>Surge坚持的原则：ML工程师必须亲手翻阅训练数据，亲眼看到模型在学什么，而非只看汇总指标。</dd></div><div class="gl-row"><dt>RLHF（基于人类反馈的强化学习）</dt><dd>ChatGPT之后让Surge业务陡增的关键技术，需要大量高质量人类偏好/标注数据。</dd></div><div class="gl-row"><dt>LM Arena（大模型竞技场）</dt><dd>流行的盲测排行榜，但Edwin认为它本质是clickbait——投票者偏好长答案/emoji/格式，模型可通过&quot;加长加粗&quot;刷榜。</dd></div><div class="gl-row"><dt>Paperclip Maximizer（回形针最大化问题）</dt><dd>AI安全经典思想实验：模型被赋予错误目标后会无止境优化，造成灾难。Edwin认为benchmark hacking是其雏形。</dd></div><div class="gl-row"><dt>10x/100x Engineer</dt><dd>Edwin相信存在的工程师类型：速度、创意、勤奋度、会议时间、AI杠杆相乘后可达百倍生产力差距。</dd></div></dl></section>
+<section class="block"><h2 class="block-title">金句</h2><ul class="quotes"><li class="quote"><blockquote>我们这个领域的很多公司根本不是科技公司，他们要么是人力中介，要么是披着科技外衣的人力中介。</blockquote><a class="ts" href="https://www.youtube.com/watch?v=ziqsNe1sLHw&t=630s" target="_blank" rel="noopener" title="跳到 10:30">10:30</a></li><li class="quote"><blockquote>每周固定的1对1例会几乎是负面信号——它说明你平时根本不知道下属在做什么。</blockquote><a class="ts" href="https://www.youtube.com/watch?v=ziqsNe1sLHw&t=431s" target="_blank" rel="noopener" title="跳到 07:11">07:11</a></li><li class="quote"><blockquote>30亿卖？不卖。100亿也不卖。我已经拥有想要的一切——盈利、自由、资源，被收购等于承认失败。</blockquote><a class="ts" href="https://www.youtube.com/watch?v=ziqsNe1sLHw&t=2234s" target="_blank" rel="noopener" title="跳到 37:14">37:14</a></li><li class="quote"><blockquote>几千条我们生成的人类高质量数据，往往比1000万条合成数据更有价值。</blockquote><a class="ts" href="https://www.youtube.com/watch?v=ziqsNe1sLHw&t=3060s" target="_blank" rel="noopener" title="跳到 51:00">51:00</a></li><li class="quote"><blockquote>永远聚焦10倍的改进，不要纠结10%的现实。</blockquote><a class="ts" href="https://www.youtube.com/watch?v=ziqsNe1sLHw&t=4028s" target="_blank" rel="noopener" title="跳到 1:07:08">1:07:08</a></li></ul></section>
+<section class="block"><h2 class="block-title">行动 / 学习清单</h2><ul class="takeaways"><li><span class="check">✓</span><span>把1对1例会视为信息透明度的失败信号，先用Slack日常同步取代它</span></li><li><span class="check">✓</span><span>招人前先问：这个职位不存在，业务会真的受损吗？大多数情况答案是&quot;不会&quot;</span></li><li><span class="check">✓</span><span>MVP先自建，融资前先证明产品有人付费——融资是手段不是目标</span></li><li><span class="check">✓</span><span>数据团队/标注供应商的核心区分点是&quot;是否有度量并改进质量的技术栈&quot;，而非PhD数量</span></li><li><span class="check">✓</span><span>评估模型时警惕长答案+emoji+漂亮格式的偏好陷阱，先做事实核查再判断质量</span></li><li><span class="check">✓</span><span>招聘面试看对方主动提的问题：聊产品细节的是doer，聊team size/title的是title追求者</span></li></ul></section>
+<footer class="foot">
+<span>生成于 2026-05-30 14:37 · 模型 claude-opus-4-7</span>
+<span>ytsum · YouTube → HTML</span>
+</footer>
+</div>
+</body>
+</html>
